@@ -47,16 +47,26 @@ export function QuickProjectDemo() {
               </div>
               <div className="p-4 sm:p-5">
                 <h3 className="text-base font-semibold leading-snug text-white sm:text-lg">{project.title}</h3>
+                {project.roleLabel && <p className="mt-1 font-mono text-[9px] tracking-wide text-cyan-200">{project.roleLabel}</p>}
                 <p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-300 sm:text-sm">{project.details}</p>
                 {project.publishedScope && <p className="mt-3 border-l-2 border-cyan-300/55 pl-3 font-mono text-[10px] leading-5 text-cyan-100">{project.publishedScope}</p>}
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {project.tools.slice(0, 4).map((tool) => <span key={tool} className="rounded border border-white/10 bg-white/5 px-2 py-1 font-mono text-[9px] text-slate-300">{tool}</span>)}
                 </div>
-                {project.projectUrl && (
+                {project.projectUrl && project.liveUrl ? (
+                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-3">
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 font-mono text-[10px] tracking-[0.13em] text-cyan-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                      OPEN DASHBOARD <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 font-mono text-[10px] tracking-[0.13em] text-cyan-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                      TEAM REPOSITORY <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                ) : project.projectUrl ? (
                   <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-10 items-center gap-2 border-t border-white/10 pt-3 font-mono text-[10px] tracking-[0.13em] text-cyan-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
                     OPEN THIS PROJECT <span aria-hidden="true">↗</span>
                   </a>
-                )}
+                ) : null}
               </div>
             </article>
           ) : (
