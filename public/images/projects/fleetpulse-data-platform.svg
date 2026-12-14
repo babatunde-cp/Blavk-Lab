@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title description">
+  <title id="title">FleetPulse logistics data platform</title>
+  <desc id="description">Python ingestion feeds raw, staging, and analytics layers in Azure PostgreSQL. Streamlit serves the dashboard and n8n handles threshold based SLA alerts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071525"/><stop offset="1" stop-color="#102c3c"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d93d1"/><stop offset="1" stop-color="#2864a8"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c9a9c"/><stop offset="1" stop-color="#267477"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#8cb4cc" stroke-opacity=".08"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#80c9d3"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="22" fill="url(#bg)"/>
+  <rect width="960" height="520" rx="22" fill="url(#grid)"/>
+  <text x="42" y="52" fill="#86d5dd" font-family="monospace" font-size="13" letter-spacing="3">FLEETPULSE / DATA PLATFORM</text>
+  <text x="42" y="83" fill="#f0f7fb" font-family="Arial,sans-serif" font-size="23" font-weight="700">Logistics data to operational intelligence</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="42" y="185" width="158" height="112" rx="14" fill="#14283b" stroke="#579ac4"/>
+    <text x="121" y="224" fill="#b7d9e9" font-size="12">INGEST</text><text x="121" y="252" fill="#fff" font-size="19" font-weight="700">Python</text><text x="121" y="276" fill="#9cb3c5" font-size="12">shipment data</text>
+    <rect x="262" y="167" width="330" height="150" rx="16" fill="#101f34" stroke="#547da2"/>
+    <text x="427" y="194" fill="#b7d9e9" font-size="12">AZURE DATABASE FOR POSTGRESQL</text>
+    <rect x="280" y="214" width="88" height="66" rx="10" fill="url(#blue)"/><text x="324" y="253" fill="#fff" font-size="15" font-weight="700">RAW</text>
+    <rect x="383" y="214" width="88" height="66" rx="10" fill="#327f9b"/><text x="427" y="253" fill="#fff" font-size="15" font-weight="700">STAGING</text>
+    <rect x="486" y="214" width="88" height="66" rx="10" fill="url(#teal)"/><text x="530" y="253" fill="#fff" font-size="15" font-weight="700">ANALYTICS</text>
+    <rect x="657" y="130" width="250" height="116" rx="14" fill="#14333c" stroke="#369a91"/>
+    <text x="782" y="166" fill="#9ae2d7" font-size="12">EXPLORE</text><text x="782" y="196" fill="#fff" font-size="20" font-weight="700">Streamlit</text><text x="782" y="221" fill="#adc7cc" font-size="12">4 dashboard views</text>
+    <rect x="657" y="278" width="250" height="116" rx="14" fill="#302a35" stroke="#b98664"/>
+    <text x="782" y="314" fill="#e8c4a6" font-size="12">ALERT</text><text x="782" y="344" fill="#fff" font-size="20" font-weight="700">n8n workflows</text><text x="782" y="369" fill="#c9b8ad" font-size="12">rule-based SLA thresholds</text>
+  </g>
+  <g fill="none" stroke="#80c9d3" stroke-width="2" marker-end="url(#arrow)"><path d="M200 240h54"/><path d="M592 220h55"/><path d="M592 264c28 0 30 72 55 72"/></g>
+  <path d="M42 440h876" stroke="#6990a3" stroke-opacity=".35"/>
+  <text x="42" y="472" fill="#9cb3c5" font-family="monospace" font-size="12">TEAM PROJECT · DATA ENGINEER / ANALYST CONTRIBUTOR</text>
+</svg>

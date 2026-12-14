@@ -11,6 +11,8 @@ export type ArchiveProject = {
   tools: readonly string[]
   publishedScope?: string
   projectUrl?: string
+  liveUrl?: string
+  roleLabel?: string
   image?: string
   imageAlt?: string
   preview: 'bars' | 'line' | 'network' | 'campaign' | 'schema'
@@ -73,6 +75,16 @@ export const engineeringProjects: readonly ArchiveProject[] = [
     approach: 'Load raw workbook data with Python, apply explicit quality outcomes, model three fact tables and six dimensions, then validate reporting views against source data.',
     tools: ['Python · pandas', 'SQL Server', 'pytest', 'Git & GitHub'], publishedScope: '3 workbooks · 31 automated tests · 18 view checks',
     projectUrl: 'https://github.com/babatunde-cp/northstar-fmcg-data-pipeline', image: '/images/projects/northstar-fmcg-data-pipeline.svg', imageAlt: 'Northstar FMCG data flow from Excel workbooks through raw storage, data quality checks, clean staging, a curated star schema, reporting views, quarantine, and audit logs', preview: 'schema',
+  },
+  {
+    id: 'fleetpulse-logistics-intelligence', title: 'FleetPulse Logistics Intelligence', category: 'Engineering', tool: 'Engineering', status: 'Completed',
+    roleLabel: 'Team project · Data Engineer / Analyst contributor',
+    details: 'A four-person team project exploring logistics SLA, hub, and cost performance, with a historical pre-dispatch risk check. Python and Azure PostgreSQL power a Streamlit dashboard and rule-based n8n alerts; the published risk scores are a fixed snapshot.',
+    businessQuestion: 'Where are service levels and logistics costs changing, and what historical corridor risk should a dispatcher review before dispatch?',
+    approach: 'The team ingests logistics data with Python into Azure PostgreSQL raw, staging, and analytics layers, then presents the analysis in Streamlit and sends threshold-based SLA alerts with n8n.',
+    tools: ['Python · pandas', 'Azure Database for PostgreSQL', 'SQLAlchemy · psycopg', 'Streamlit · Altair', 'n8n'], publishedScope: 'Team project · 4 dashboard views',
+    projectUrl: 'https://github.com/Funmisho/fleetpulse', liveUrl: 'https://fleetpulse-dashboard.streamlit.app/',
+    image: '/images/projects/fleetpulse-data-platform.svg', imageAlt: 'FleetPulse team project architecture: Python ingestion flows through Azure PostgreSQL data layers to a Streamlit dashboard and n8n alerts', preview: 'network',
   },
   {
     id: 'shopsphere-data-warehouse', title: 'ShopSphere Data Warehouse & Analytics', category: 'Engineering', tool: 'Engineering', status: 'Completed',

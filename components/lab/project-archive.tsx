@@ -118,6 +118,7 @@ function ProjectCard({ project, revealDelay = 0 }: { project: ArchiveProject; re
               </span>
             </div>
             <h3 className="lab-tone-label mt-3 text-lg font-semibold leading-snug sm:text-xl">{project.title}</h3>
+            {project.roleLabel && <p className="mt-1 font-mono text-[9px] tracking-wide text-cyan-200">{project.roleLabel}</p>}
             <p className="mt-2 text-xs leading-5 text-slate-300 sm:text-sm sm:leading-5">{project.details}</p>
             <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
               {project.tools.map((tool) => <span key={tool} className="lab-tone-surface relative rounded border bg-lab-blue/10 px-2 py-1 font-mono text-[9px] text-slate-200">{tool}</span>)}
@@ -125,7 +126,16 @@ function ProjectCard({ project, revealDelay = 0 }: { project: ArchiveProject; re
           </article>
         </div>
       </div>
-      {project.projectUrl ? (
+      {project.projectUrl && project.liveUrl ? (
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live dashboard (opens in a new tab)`} className={`lab-tone ${tone} lab-tone-link inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border px-2 py-2.5 text-center font-mono text-[10px] tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lab-cyan`}>
+            LIVE DASHBOARD <span aria-hidden="true">↗</span>
+          </a>
+          <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} team repository on GitHub (opens in a new tab)`} className={`lab-tone ${tone} lab-tone-link inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border px-2 py-2.5 text-center font-mono text-[10px] tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lab-cyan`}>
+            TEAM REPO <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      ) : project.projectUrl ? (
         <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} project on GitHub (opens in a new tab)`} className={`lab-tone ${tone} lab-tone-link mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 font-mono text-xs tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lab-cyan`}>
           VIEW PROJECT <span aria-hidden="true">↗</span>
         </a>
